@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товарная полка</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top"><h1>Товарная полка</h1><label><input id="favorites" type="checkbox"> Только избранное</label></header>
+    <form id="filters" class="filters">
+      <label>Название <input type="search" name="query" placeholder="Например, chair"></label>
+      <button>Найти</button>
+      <label>Категория <select name="category"><option value="">Все</option></select></label>
+      <label>Сортировка <select name="order">
+        <option value="">По умолчанию</option><option value="price:1">Цена ↑</option><option value="price:-1">Цена ↓</option>
+        <option value="rating:1">Рейтинг ↑</option><option value="rating:-1">Рейтинг ↓</option>
+      </select></label>
+      <button type="button" id="reset">Сбросить фильтры</button>
+    </form>
+    <div class="feedback"><p id="status" role="status"></p><button id="retry" hidden>Повторить</button></div>
+    <section id="products" class="cards" aria-label="Товары"></section>
+    <button id="more" hidden>Загрузить ещё</button>
+    <section class="addition">
+      <h2>Добавить товар</h2>
+      <form id="add" novalidate>
+        <div><label for="title">Название</label><input id="title" name="title" aria-describedby="error-title"><small id="error-title"></small></div>
+        <div><label for="price">Цена</label><input id="price" name="price" type="number" step="any" aria-describedby="error-price"><small id="error-price"></small></div>
+        <div><label for="new-category">Категория</label><select id="new-category" name="category" aria-describedby="error-category"><option value="">Выберите</option></select><small id="error-category"></small></div>
+        <div class="wide"><label for="description">Описание</label><textarea id="description" name="description" rows="3" aria-describedby="error-description"></textarea><small id="error-description"></small></div>
+        <button>Добавить</button><p id="add-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <dialog id="details" aria-labelledby="product-name">
+    <div class="dialog-body"><button id="close" class="close" aria-label="Закрыть">×</button><h2 id="product-name">Товар</h2><div id="product-info"></div></div>
+  </dialog>
+</body>
+</html>
